@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import {
   getAI,
   getGenerativeModel,
@@ -27,23 +27,21 @@ export function initializeCipherVeil() {
 
   const app = initializeApp(firebaseConfig);
 
+  if (!env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY) {
+    throw new Error("App Check requires a reCAPTCHA Enterprise site key.");
+  }
+
+  // For local development, Firebase issues a debug token instead of
+  // performing a production attestation. Register that token in App Check.
   if (env.VITE_APPCHECK_DEBUG === "true") {
     self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-    // Firebase's web debug provider is activated by the debug-token flag.
-    // Do not pass a fake reCAPTCHA site key here.
-    initializeAppCheck(app, {
-      isTokenAutoRefreshEnabled: true
-    });
-    appCheckReady = true;
-  } else if (env.VITE_RECAPTCHA_V3_SITE_KEY) {
-    initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider(env.VITE_RECAPTCHA_V3_SITE_KEY),
-      isTokenAutoRefreshEnabled: true
-    });
-    appCheckReady = true;
-  } else {
-    throw new Error("App Check requires a reCAPTCHA v3 site key or the local debug provider.");
   }
+
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY),
+    isTokenAutoRefreshEnabled: true
+  });
+  appCheckReady = true;
 
   const ai = getAI(app, { backend: new GoogleAIBackend() });
   model = getGenerativeModel(ai, {
