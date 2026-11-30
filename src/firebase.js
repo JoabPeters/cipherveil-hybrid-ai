@@ -45,6 +45,8 @@ export function initializeCipherVeil() {
   appCheckReady = true;
 
   const ai = getAI(app, { backend: new GoogleAIBackend() });
+  // Smart Hybrid is the default: prefer local inference when available,
+  // and automatically fall back to the configured cloud model when it is not.
   model = getGenerativeModel(ai, {
     mode: InferenceMode.PREFER_ON_DEVICE,
     inCloudParams: {
