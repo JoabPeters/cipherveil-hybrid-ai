@@ -21,6 +21,7 @@ export const firebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfi
 
 let model = null;
 let appCheckReady = false;
+let deviceModelInitialization = null;
 
 export function initializeCipherVeil() {
   if (!firebaseConfigured) throw new Error("Firebase is not configured. Add the Firebase web app values to .env.");
@@ -71,10 +72,22 @@ export function initializeCipherVeil() {
 export async function askCipherVeil(prompt, onProgress = () => {}) {
   if (!model) throw new Error("Connect Firebase before sending a prompt.");
 
-  // Initialize the on-device model from the user's Send interaction.
-  // PREFER_ON_DEVICE uses Firebase AI Logic's cloud fallback when local
-  // inference is not ready or not supported.
-  model.initializeDeviceModel(progress => onProgress(Math.round(progress * 100)));
+  // Chrome's Prompt API is only available in supported desktop Chrome.
+  // Do not attempt local model initialization on unsupported browsers.
+  const supportsOnDevice = "LanguageModel" in self &&
+    /Chrome\/(1[3-9]\d|[2-9]\d\d)/.test(navigator.userAgent);
+
+  // Initialize at most once per page session, and only after the user's
+  // Send click. Do not await the download: PREFER_ON_DEVICE can use the
+  // cloud fallback while the local model is downloading.
+  if (supportsOnDevice && !deviceModelInitialization) {
+    deviceModelInitialization = model.initializeDeviceModel(progress => {
+      onProgress(Math.round(progress * 100));
+    }).catch(error => {
+      console.warn("CipherVeil on-device model initialization failed:", error);
+      deviceModelInitialization = null;
+    });
+  }
 
   const result = await model.generateContent(prompt);
   return {
