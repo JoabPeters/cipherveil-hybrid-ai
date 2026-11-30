@@ -29,8 +29,9 @@ export function initializeCipherVeil() {
 
   if (env.VITE_APPCHECK_DEBUG === "true") {
     self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+    // Firebase's web debug provider is activated by the debug-token flag.
+    // Do not pass a fake reCAPTCHA site key here.
     initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider("debug"),
       isTokenAutoRefreshEnabled: true
     });
     appCheckReady = true;
@@ -48,7 +49,7 @@ export function initializeCipherVeil() {
   model = getGenerativeModel(ai, {
     mode: InferenceMode.PREFER_ON_DEVICE,
     inCloudParams: {
-      model: "gemini-2.5-flash",
+      model: "gemini-3.8-flash",
       generationConfig: { temperature: 0.55, maxOutputTokens: 700 }
     },
     onDeviceParams: {
