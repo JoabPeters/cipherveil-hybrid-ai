@@ -26,7 +26,7 @@ function render() {
         <section class="hero">
           <div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE AI. NO COMPROMISE.</div>
           <h1>Think freely.<br><span>Keep control.</span></h1>
-          <p class="hero-copy">A privacy-first AI workspace that prefers intelligence on your device and uses the cloud when needed.</p>
+          <p class="hero-copy">Smart Hybrid is the default: CipherVeil tries on-device intelligence when your browser supports it, then falls back to cloud AI when needed.</p>
           <div class="trust-row"><span>${icon("lock")} Privacy-aware</span><span>${icon("cpu")} On-device first</span><span>${icon("cloud")} Cloud fallback</span></div>
         </section>
         <section class="workspace">
@@ -38,9 +38,9 @@ function render() {
             <div class="privacy-note"><span>${icon("lock")}</span><div><strong>Your prompts stay yours.</strong><p>This demo does not save prompt history to a server-side database. Cloud requests are processed by the configured model.</p></div></div>
           </aside>
           <section class="chat-panel">
-            <div class="panel-head"><div><div class="panel-kicker">CIPHERVEIL ASSISTANT</div><h2>Your private thinking space</h2></div><span class="mode-pill"><i></i> HYBRID MODE</span></div>
+            <div class="panel-head"><div><div class="panel-kicker">CIPHERVEIL ASSISTANT</div><h2>Your private thinking space</h2></div><span class="mode-pill"><i></i> SMART HYBRID · DEFAULT</span></div>
             <div class="conversation" id="conversation">
-              <div class="welcome"><div class="welcome-symbol">${icon("spark")}</div><h3>What’s on your mind?</h3><p>Ask for a summary, a plan, an explanation, or a fresh perspective. CipherVeil prefers on-device inference when supported.</p>
+              <div class="welcome"><div class="welcome-symbol">${icon("spark")}</div><h3>What’s on your mind?</h3><p>Ask for a summary, a plan, an explanation, or a fresh perspective. Smart Hybrid automatically prefers on-device inference when supported and falls back to cloud inference when needed.</p>
                 <div class="suggestions">
                   <button class="suggestion" data-prompt="Explain how to protect my personal information when using AI tools.">Protect my privacy <span>↗</span></button>
                   <button class="suggestion" data-prompt="Turn this idea into a clear, practical three-step action plan: launching a small online business.">Make an action plan <span>↗</span></button>
@@ -49,7 +49,7 @@ function render() {
               </div>
             </div>
             <form class="composer" id="prompt-form"><label class="sr-only" for="prompt">Your prompt</label><textarea id="prompt" rows="2" placeholder="Ask CipherVeil anything…" maxlength="4000"></textarea><div class="composer-bottom"><span class="input-hint">Single-turn text inference · Up to 4,000 characters</span><button class="send-btn" id="send-btn" type="submit" ${!firebaseConfigured ? "disabled" : ""}>Send ${icon("arrow")}</button></div></form>
-            <div class="panel-foot"><span>POWERED BY FIREBASE AI LOGIC</span><span>LOCAL-FIRST ROUTING</span></div>
+            <div class="panel-foot"><span>POWERED BY FIREBASE AI LOGIC</span><span>SMART HYBRID ROUTING</span></div>
           </section>
         </section>
         <section class="how-it-works"><div class="section-kicker">THE HYBRID ADVANTAGE</div><div class="steps">
