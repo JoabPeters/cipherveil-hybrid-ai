@@ -9,7 +9,7 @@ Built by Joab Peters for **#BuildHybridAI 2026**.
 - Firebase AI Logic Web SDK imported from `firebase/ai` and called at runtime.
 - `InferenceMode.PREFER_ON_DEVICE` for local-first hybrid routing.
 - Chrome Prompt API / Gemini Nano on compatible Chrome desktops.
-- Cloud fallback using Gemini 2.5 Flash.
+- Cloud fallback using Gemini 3.8 Flash.
 - Inference source displayed from the SDK response (`ON_DEVICE` or `IN_CLOUD`).
 - Firebase App Check initialization.
 - No server-side prompt-history storage.
@@ -30,7 +30,7 @@ On-device inference requires Chrome Desktop 139+ and a supported device with the
 
 ## Production App Check
 
-Set `VITE_APPCHECK_DEBUG=false` and provide a reCAPTCHA v3 site key in `VITE_RECAPTCHA_V3_SITE_KEY`. Register the hosted domain in reCAPTCHA and Firebase App Check. Do not publish a debug token.
+Set `VITE_APPCHECK_DEBUG=false` and provide your reCAPTCHA Enterprise site key in `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY`. Add the deployed website domain to the reCAPTCHA key's allowed domains. Do not publish a debug token.
 
 ## Run
 
