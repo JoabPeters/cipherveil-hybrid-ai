@@ -7,12 +7,16 @@ Built by Joab Peters for **#BuildHybridAI 2026**.
 ## Features
 
 - Firebase AI Logic Web SDK imported from `firebase/ai` and called at runtime.
-- `InferenceMode.PREFER_ON_DEVICE` for local-first hybrid routing.
+- Smart Hybrid is the default experience, powered by `InferenceMode.PREFER_ON_DEVICE`: use on-device inference when available, otherwise fall back to cloud.
 - Chrome Prompt API / Gemini Nano on compatible Chrome desktops.
-- Cloud fallback using Gemini 3.8 Flash.
+- Cloud fallback using Gemini 3.5 Flash Lite.
 - Inference source displayed from the SDK response (`ON_DEVICE` or `IN_CLOUD`).
 - Firebase App Check initialization.
 - No server-side prompt-history storage.
+
+## Default experience: Smart Hybrid
+
+Smart Hybrid is enabled by default. CipherVeil prefers on-device inference on supported Chrome desktops and automatically falls back to the configured Gemini cloud model when the local path is unavailable or not ready. The answer badge reports the inference source returned by Firebase AI Logic; the app does not guess or simulate it.
 
 ## Platform requirements
 
@@ -47,7 +51,7 @@ Build with `npm run build`; preview with `npm run preview`.
 2. Check `await LanguageModel.availability()` in DevTools.
 3. Enable the supported Prompt API flag if required by the installed Chrome version, then restart.
 4. Send a prompt in CipherVeil.
-5. The app requests local model initialization and uses `PREFER_ON_DEVICE`.
+5. The app requests local model initialization after the first Send action and uses `PREFER_ON_DEVICE`. If local inference is unavailable or not ready, the SDK can use the cloud fallback.
 6. The response badge uses `result.response.inferenceSource`; it is not simulated.
 
 ## Privacy
