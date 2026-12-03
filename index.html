@@ -6,6 +6,41 @@
   <meta name="theme-color" content="#080b14" />
   <meta name="description" content="CipherVeil is a privacy-first AI workspace powered by Firebase AI Logic hybrid inference." />
   <title>CipherVeil — Private AI, Anywhere</title>
+  <!-- Compatibility fallback for browsers without AbortSignal.any (for example, older Chrome versions). -->
+  <script>
+    if (typeof AbortSignal !== "undefined" && typeof AbortSignal.any !== "function") {
+      Object.defineProperty(AbortSignal, "any", {
+        configurable: true,
+        writable: true,
+        value(signals) {
+          const controller = new AbortController();
+          const listeners = [];
+          const cleanUp = () => {
+            for (const [signal, listener] of listeners) {
+              signal.removeEventListener("abort", listener);
+            }
+            listeners.length = 0;
+          };
+          for (const signal of signals) {
+            if (signal.aborted) {
+              controller.abort(signal.reason);
+              cleanUp();
+              break;
+            }
+            const listener = () => {
+              if (!controller.signal.aborted) {
+                controller.abort(signal.reason);
+                cleanUp();
+              }
+            };
+            listeners.push([signal, listener]);
+            signal.addEventListener("abort", listener, { once: true });
+          }
+          return controller.signal;
+        }
+      });
+    }
+  </script>
 </head>
 <body>
   <div id="app"></div>
